@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Words</title>
+
+<style>
+body{
+    margin:0;
+    background:#0d1117;
+    color:white;
+    font-family:Georgia, serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+#game{
+    max-width:800px;
+    padding:30px;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    background:white;
+    color:black;
+    cursor:pointer;
+    border-radius:8px;
+    margin-top:20px;
+    font-size:16px;
+}
+
+.fade{
+    animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.big{
+    font-size:3rem;
+    margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game" class="fade">
+    <h1>Three Words</h1>
+
+    <p>
+        In the static between three words,<br>
+        I'm still looking for a rhythm that feels like home.<br>
+        The silence is getting louder...<br>
+        <i>your turn.</i>
+    </p>
+
+    <button onclick="nextScene()">Begin</button>
+</div>
+
+<script>
+
+const scenes = [
+
+`
+<h2>The Poet</h2>
+
+<p>
+"I write storms because sunshine leaves too quickly."
+</p>
+
+<p>
+"Some people become poems before they become memories."
+</p>
+
+<p>
+"The saddest songs are the ones nobody hears."
+</p>
+
+<button onclick="nextScene()">Continue</button>
+`,
+
+`
+<h2>The Frozen Library</h2>
+
+<p>
+You enter a library trapped in ice.
+</p>
+
+<p>
+Stories sleep beneath frozen shelves.
+Every page hides a memory.
+</p>
+
+<p>
+A skater glides across the ice,
+freeing words one by one.
+</p>
+
+<button onclick="nextScene()">Continue</button>
+`,
+
+`
+<h2>Fragments</h2>
+
+<p>
+You gather poems.
+You gather songs.
+You gather unfinished stories.
+</p>
+
+<p>
+Every piece points to the same person.
+</p>
+
+<button onclick="nextScene()">Continue</button>
+`,
+
+`
+<h2>Home</h2>
+
+<p>
+In the static between three words,<br><br>
+
+I searched every silence.<br>
+Through stories frozen in winter,<br>
+Through songs left unfinished,<br>
+Through pages nobody read.<br><br>
+
+I kept looking for a rhythm that felt like home.<br><br>
+
+Then I realized...<br><br>
+
+Home was never a place.<br><br>
+
+It was you.
+</p>
+
+<button onclick="nextScene()">Continue</button>
+`,
+
+`
+<div class="big">I</div>
+<button onclick="nextScene()">Next</button>
+`,
+
+`
+<div class="big">LOVE</div>
+<button onclick="nextScene()">Next</button>
+`,
+
+`
+<div class="big">YOU</div>
+<button onclick="nextScene()">Next</button>
+`,
+
+`
+<h1>Happy Birthday, Partha</h1>
+
+<p>
+Thank you for your poems.<br>
+Thank you for your stories.<br>
+Thank you for being you.
+</p>
+
+<p>
+— Yassine
+</p>
+`
+];
+
+let current = 0;
+
+function nextScene(){
+    document.getElementById("game").innerHTML = scenes[current];
+    current++;
+}
+
+</script>
+
+</body>
+</html>
